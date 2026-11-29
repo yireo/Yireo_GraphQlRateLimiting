@@ -18,8 +18,10 @@
     },
     "require-dev": {
         "ext-json": "*",
+        "laminas/laminas-stdlib": "^3.0",
         "magento/module-graph-ql": "^100.4",
         "phpunit/phpunit": "^10.5",
+        "psr/log": "^1.0 || ^2.0 || ^3.0",
         "yireo/magento2-integration-test-helper": "@dev"
     },
     "autoload": {
