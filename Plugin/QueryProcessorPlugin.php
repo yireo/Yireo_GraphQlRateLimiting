@@ -2,12 +2,14 @@
 
 namespace Yireo\GraphQlRateLimiting\Plugin;
 
-use GraphQL\Error\Error;
+use GraphQL\Error\SyntaxError;
 use GraphQL\Language\AST\DocumentNode;
 use GraphQL\Language\Parser;
 use Magento\Framework\GraphQl\Query\QueryProcessor;
 use Magento\Framework\GraphQl\Query\Resolver\ContextInterface;
 use Magento\Framework\GraphQl\Schema;
+use Yireo\GraphQlRateLimiting\Exception\RateLimitExceededException;
+use Yireo\GraphQlRateLimiting\Exception\RequestParsingException;
 use Yireo\GraphQlRateLimiting\Rate\Limiter;
 
 class QueryProcessorPlugin
@@ -28,7 +30,9 @@ class QueryProcessorPlugin
      * @param mixed[]|null $variableValues
      * @param string|null $operationName
      * @return mixed[]
-     * @throws Error
+     * @throws RateLimitExceededException
+     * @throws RequestParsingException
+     * @throws SyntaxError
      */
     public function beforeProcess(
         QueryProcessor $queryProcessor,

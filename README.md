@@ -81,7 +81,7 @@ After running the same query three times, the next request returns HTTP status 4
     {
       "message": "Too many requests, please try again later",
       "extensions": {
-        "category": "graphql"
+        "category": "graphql-input"
       }
     }
   ]

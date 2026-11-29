@@ -30,7 +30,7 @@ class Information
 
         if ($operationName === null || $operationName === '') {
             if (count($operations) !== 1) {
-                throw new RequestParsingException('Unable to determine the GraphQL operation');
+                throw new RequestParsingException(__('Unable to determine the GraphQL operation'));
             }
 
             return $operations[0];
@@ -42,7 +42,7 @@ class Information
             }
         }
 
-        throw new RequestParsingException('Unable to determine the GraphQL operation');
+        throw new RequestParsingException(__('Unable to determine the GraphQL operation'));
     }
 
     /**
@@ -68,7 +68,7 @@ class Information
         $this->collectRootFields($operation->selectionSet, $fragments, $visitedFragments, $fieldNames);
 
         if (empty($fieldNames)) {
-            throw new RequestParsingException('Unable to determine the GraphQL fields');
+            throw new RequestParsingException(__('Unable to determine the GraphQL fields'));
         }
 
         return array_values($fieldNames);
@@ -103,7 +103,7 @@ class Information
             if ($selection instanceof FragmentSpreadNode) {
                 $fragmentName = $selection->name->value;
                 if (!isset($fragments[$fragmentName])) {
-                    throw new RequestParsingException('Unknown GraphQL fragment');
+                    throw new RequestParsingException(__('Unknown GraphQL fragment'));
                 }
 
                 if (isset($visitedFragments[$fragmentName])) {

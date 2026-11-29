@@ -2,8 +2,8 @@
 
 namespace Yireo\GraphQlRateLimiting\Exception;
 
-use GraphQL\Error\Error;
+use Magento\Framework\GraphQl\Exception\GraphQlInputException;
 
-class RequestParsingException extends Error
+class RequestParsingException extends GraphQlInputException
 {
 }

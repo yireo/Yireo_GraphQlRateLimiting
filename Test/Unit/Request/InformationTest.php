@@ -3,6 +3,7 @@
 namespace Yireo\GraphQlRateLimiting\Test\Unit\Request;
 
 use GraphQL\Language\Parser;
+use Magento\Framework\GraphQl\Exception\GraphQlInputException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Yireo\GraphQlRateLimiting\Exception\RequestParsingException;
@@ -66,6 +67,31 @@ class InformationTest extends TestCase
                 'mutation',
                 ['createEmptyCart'],
             ],
+            'inline fragment inside named fragment' => [
+                'mutation { ...A } fragment A on Mutation { ... on Mutation { createEmptyCart } }',
+                null,
+                'mutation',
+                ['createEmptyCart'],
+            ],
+            'same fragment spread twice' => [
+                'mutation { ...A ...A } fragment A on Mutation { createEmptyCart }',
+                null,
+                'mutation',
+                ['createEmptyCart'],
+            ],
+            'operation selected by name after fragments' => [
+                'fragment F on Mutation { createEmptyCart } query Q { storeConfig { id } } mutation M { ...F }',
+                'M',
+                'mutation',
+                ['createEmptyCart'],
+            ],
+            'single operation with empty operation name' => [
+                'mutation { createEmptyCart }',
+                '',
+                'mutation',
+                ['createEmptyCart'],
+            ],
+            'subscription' => ['subscription { foo }', null, 'subscription', ['foo']],
             'cyclic fragments' => [
                 'query { ...A } fragment A on Query { ...B storeConfig { id } } fragment B on Query { ...A }',
                 null,
@@ -89,6 +115,20 @@ class InformationTest extends TestCase
             'unknown operation name' => ['query Q { a }', 'Other'],
             'only fragments' => ['fragment F on Query { a }', null],
             'unknown fragment' => ['query { ...Missing }', null],
+            'unknown fragment inside inline fragment' => ['query { ... on Query { ...Missing } }', null],
+            'anonymous operation selected by name' => ['query { a }', 'Q'],
         ];
+    }
+
+    public function testParsingExceptionIsClientSafeInputException(): void
+    {
+        try {
+            (new Information())->getRootFieldNames(Parser::parse('query { ...Missing }'));
+            $this->fail('Expected a RequestParsingException');
+        } catch (RequestParsingException $exception) {
+            $this->assertInstanceOf(GraphQlInputException::class, $exception);
+            $this->assertTrue($exception->isClientSafe());
+            $this->assertSame('Unknown GraphQL fragment', $exception->getMessage());
+        }
     }
 }

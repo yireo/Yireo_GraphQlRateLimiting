@@ -2,10 +2,11 @@
 
 namespace Yireo\GraphQlRateLimiting\Rate;
 
-use GraphQL\Error\Error;
 use GraphQL\Language\AST\DocumentNode;
 use Magento\Framework\Lock\LockManagerInterface;
 use Yireo\GraphQlRateLimiting\Config\Config;
+use Yireo\GraphQlRateLimiting\Exception\RateLimitExceededException;
+use Yireo\GraphQlRateLimiting\Exception\RequestParsingException;
 use Yireo\GraphQlRateLimiting\Request\Identification;
 use Yireo\GraphQlRateLimiting\Request\Information;
 
@@ -41,7 +42,8 @@ class Limiter
      * @param DocumentNode $document
      * @param string|null $operationName
      * @return bool
-     * @throws Error
+     * @throws RateLimitExceededException
+     * @throws RequestParsingException
      */
     public function limitDocument(DocumentNode $document, ?string $operationName = null): bool
     {
@@ -130,12 +132,12 @@ class Limiter
     /**
      * @param int $retryAfter
      * @return void
-     * @throws Error
+     * @throws RateLimitExceededException
      */
     private function deny(int $retryAfter): void
     {
         $this->limitExceeded = true;
         $this->retryAfter = max(1, $retryAfter);
-        throw new Error((string)__('Too many requests, please try again later'));
+        throw new RateLimitExceededException(__('Too many requests, please try again later'));
     }
 }
