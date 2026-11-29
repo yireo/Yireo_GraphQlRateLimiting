@@ -16,6 +16,11 @@ class InMemoryCache implements CacheInterface
      */
     public array $tags = [];
 
+    /**
+     * @var array<string, int|null>
+     */
+    public array $lifetimes = [];
+
     public function getFrontend()
     {
         throw new \LogicException('Not supported');
@@ -30,6 +35,7 @@ class InMemoryCache implements CacheInterface
     {
         $this->data[$identifier] = (string)$data;
         $this->tags[$identifier] = $tags;
+        $this->lifetimes[$identifier] = $lifeTime;
         return true;
     }
 
