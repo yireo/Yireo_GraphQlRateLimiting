@@ -13,6 +13,8 @@ class Identification
 {
     private const MAX_USER_AGENT_LENGTH = 255;
 
+    private const IPV4_MAPPED_PREFIX = "\0\0\0\0\0\0\0\0\0\0\xff\xff";
+
     /**
      * @param Header $httpHeader
      * @param RemoteAddress $remoteAddress
@@ -50,6 +52,10 @@ class Identification
         $binary = filter_var($address, FILTER_VALIDATE_IP) ? inet_pton($address) : false;
         if ($binary === false) {
             return 'unknown';
+        }
+
+        if (strlen($binary) === 16 && str_starts_with($binary, self::IPV4_MAPPED_PREFIX)) {
+            $binary = substr($binary, 12);
         }
 
         if (strlen($binary) !== 16) {
