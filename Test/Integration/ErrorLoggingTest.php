@@ -16,10 +16,6 @@ use Yireo\IntegrationTestHelper\Test\Integration\GraphQlTestCase;
 /**
  * @magentoAppArea graphql
  * @magentoCache full_page disabled
- * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
- * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
- * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
- * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
  */
 class ErrorLoggingTest extends GraphQlTestCase
 {
@@ -31,6 +27,12 @@ class ErrorLoggingTest extends GraphQlTestCase
         $this->objectManager->get(CacheInterface::class)->clean([CacheType::CACHE_TAG]);
     }
 
+    /**
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     */
     public function testDeniedRequestIsNotLoggedInProductionMode(): void
     {
         $graphQlRequest = $this->createProductionGraphQlRequest();
@@ -41,6 +43,12 @@ class ErrorLoggingTest extends GraphQlTestCase
         $this->assertGraphQlDataHasError(Limiter::ERROR_MSG, json_decode($response->getContent(), true));
     }
 
+    /**
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     */
     public function testUnresolvableDocumentIsNotLoggedAndIsNoServerError(): void
     {
         $response = $this->send($this->createProductionGraphQlRequest(), 'query { ...Missing }');

@@ -14,12 +14,6 @@ use Yireo\GraphQlRateLimiting\Rate\Limiter;
 use Yireo\GraphQlRateLimiting\Request\Identification;
 use Yireo\IntegrationTestHelper\Test\Integration\AbstractTestCase;
 
-/**
- * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
- * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_mutations 1
- * @magentoConfigFixture default/graphql_rate_limiting/settings/max_mutations 1
- * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
- */
 class LimiterTest extends AbstractTestCase
 {
     private const MUTATION = 'mutation { createEmptyCart }';
@@ -30,6 +24,12 @@ class LimiterTest extends AbstractTestCase
         $this->objectManager->get(CacheInterface::class)->clean([CacheType::CACHE_TAG]);
     }
 
+    /**
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_mutations 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/max_mutations 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     */
     public function testLockIsReleasedAfterAllowedAndDeniedRequests(): void
     {
         $limiter = $this->createLimiter('192.0.2.10');
@@ -43,6 +43,12 @@ class LimiterTest extends AbstractTestCase
         $this->assertFalse($lockManager->isLocked($lockName));
     }
 
+    /**
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_mutations 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/max_mutations 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     */
     public function testCounterIsStoredInCache(): void
     {
         $this->createLimiter('192.0.2.10')->limitDocument(Parser::parse(self::MUTATION));
@@ -52,6 +58,12 @@ class LimiterTest extends AbstractTestCase
         $this->assertMatchesRegularExpression('/^1:\d+$/', $value);
     }
 
+    /**
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_mutations 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/max_mutations 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     */
     public function testDifferentRemoteAddressesAreCountedSeparately(): void
     {
         $this->createLimiter('192.0.2.10')->limitDocument(Parser::parse(self::MUTATION));
@@ -60,6 +72,12 @@ class LimiterTest extends AbstractTestCase
         $this->assertTrue($this->createLimiter('192.0.2.11')->limitDocument(Parser::parse(self::MUTATION)));
     }
 
+    /**
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_mutations 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/max_mutations 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     */
     public function testIpv4MappedAddressSharesBucketWithIpv4Address(): void
     {
         $this->createLimiter('192.0.2.10')->limitDocument(Parser::parse(self::MUTATION));
@@ -68,6 +86,12 @@ class LimiterTest extends AbstractTestCase
         $this->assertTrue($this->createLimiter('::ffff:192.0.2.11')->limitDocument(Parser::parse(self::MUTATION)));
     }
 
+    /**
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_mutations 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/max_mutations 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     */
     public function testSameIpv6NetworkSharesBucket(): void
     {
         $this->createLimiter('2001:db8:1:2::1')->limitDocument(Parser::parse(self::MUTATION));

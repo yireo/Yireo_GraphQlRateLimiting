@@ -17,6 +17,9 @@ class CacheTypeTest extends AbstractTestCase
         $this->assertSame('GRAPHQL_RATE_LIMITING', $types[CacheType::TYPE_IDENTIFIER]->getData('tags'));
     }
 
+    /**
+     * @magentoCache graphql_rate_limiting enabled
+     */
     public function testCleaningCacheTypeResetsCounters(): void
     {
         $counter = $this->objectManager->get(Counter::class);

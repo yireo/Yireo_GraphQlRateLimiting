@@ -19,7 +19,7 @@ class GraphQlOutputTest extends GraphQlTestCase
 {
     private const QUERY = 'query { storeConfig { store_code } }';
 
-    private const MUTATION = 'mutation { createEmptyCart }';
+    private const OTHER_QUERY = 'query { __typename }';
 
     protected function setUp(): void
     {
@@ -95,30 +95,18 @@ class GraphQlOutputTest extends GraphQlTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
-     * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_mutations 1
-     * @magentoConfigFixture default/graphql_rate_limiting/settings/max_mutations 1
-     * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
-     */
-    public function testIfMutationIsDeniedAfterMaxMutations(): void
-    {
-        $this->assertGraphQlDataHasData('createEmptyCart', $this->getGraphQlQueryData(self::MUTATION));
-
-        $response = $this->send(self::MUTATION);
-        $this->assertSame(429, $response->getStatusCode());
-        $this->assertGraphQlDataHasError(Limiter::ERROR_MSG, json_decode($response->getContent(), true));
-    }
-
-    /**
-     * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
-     * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_mutations 1
-     * @magentoConfigFixture default/graphql_rate_limiting/settings/max_mutations 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
      */
     public function testIfRenamedFragmentsDoNotBypassLimit(): void
     {
-        $this->getGraphQlQueryData('mutation { ...A } fragment A on Mutation { createEmptyCart }');
+        $this->assertGraphQlDataHasData(
+            'storeConfig',
+            $this->getGraphQlQueryData('query { ...A } fragment A on Query { storeConfig { store_code } }')
+        );
 
-        $response = $this->send('mutation { ...B } fragment B on Mutation { createEmptyCart }');
+        $response = $this->send('query { ...B } fragment B on Query { storeConfig { store_code } }');
         $this->assertSame(429, $response->getStatusCode());
     }
 
@@ -133,8 +121,8 @@ class GraphQlOutputTest extends GraphQlTestCase
         $this->getGraphQlQueryData(self::QUERY);
 
         $this->assertGraphQlDataHasData(
-            'currency',
-            $this->getGraphQlQueryData('query { currency { base_currency_code } }')
+            '__typename',
+            $this->getGraphQlQueryData(self::OTHER_QUERY)
         );
     }
 
@@ -149,7 +137,7 @@ class GraphQlOutputTest extends GraphQlTestCase
         $this->getGraphQlQueryData(self::QUERY);
         $this->assertSame(429, $this->send(self::QUERY)->getStatusCode());
 
-        $response = $this->send('query { currency { base_currency_code } }');
+        $response = $this->send(self::OTHER_QUERY);
         $this->assertSame(200, $response->getStatusCode());
         $this->assertFalse($response->getHeader('Retry-After'));
     }

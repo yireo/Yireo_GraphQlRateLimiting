@@ -16,10 +16,6 @@ use Yireo\IntegrationTestHelper\Test\Integration\AbstractTestCase;
 
 /**
  * @magentoAppArea graphql
- * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
- * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
- * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
- * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
  */
 class QueryProcessorPluginTest extends AbstractTestCase
 {
@@ -31,6 +27,12 @@ class QueryProcessorPluginTest extends AbstractTestCase
         $this->objectManager->get(CacheInterface::class)->clean([CacheType::CACHE_TAG]);
     }
 
+    /**
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     */
     public function testStringSourceIsLimited(): void
     {
         $this->assertArrayHasKey('data', $this->process(self::QUERY));
@@ -39,6 +41,12 @@ class QueryProcessorPluginTest extends AbstractTestCase
         $this->process(self::QUERY);
     }
 
+    /**
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     */
     public function testDocumentSourceIsLimited(): void
     {
         $this->assertArrayHasKey('data', $this->process(Parser::parse(self::QUERY)));
@@ -48,6 +56,12 @@ class QueryProcessorPluginTest extends AbstractTestCase
         $this->process(Parser::parse(self::QUERY));
     }
 
+    /**
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     */
     public function testStringAndDocumentSourcesShareBucket(): void
     {
         $this->process(self::QUERY);
