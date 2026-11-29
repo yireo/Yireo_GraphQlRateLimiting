@@ -61,7 +61,6 @@ class ErrorLoggingTest extends GraphQlTestCase
     {
         $this->objectManager->get(HttpResponse::class)->clearHeaders();
 
-        // @phpstan-ignore-next-line
         return $graphQlRequest->send($query);
     }
 
