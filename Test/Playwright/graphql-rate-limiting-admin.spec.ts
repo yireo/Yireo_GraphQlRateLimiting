@@ -50,6 +50,12 @@ async function openConfigSection(page: Page) {
 
     await page.goto('/' + adminPath() + '/admin/system_config/edit/section/graphql_rate_limiting/');
     await expect(field(page, 'enabled')).toBeVisible();
+    await page.waitForFunction(() => {
+        const w = window as any;
+        return !!w.configForm
+            && !!w.jQuery?.('#config-edit-form').data('validator')
+            && !!w.jQuery('#save').data('ui-button');
+    });
 }
 
 test.describe('GraphQL rate limiting configuration', function () {
