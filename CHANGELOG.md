@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.1] - 10 December 2026
+### Fixed
+- Rate limit and request parsing errors reach the GraphQL client as input errors (category graphql-input) instead of being masked as internal server errors
+- IPv4-mapped IPv6 addresses are treated as IPv4 clients, so the same client is no longer counted under two different identifiers
+
 ## [1.0.0] - 25 November 2026
 ### Changed
 - BREAKING: Rate limits are counted per executed root field (aliases included) in a fixed window, so fragment names, fragment order and aliases can no longer be used to bypass the limit
