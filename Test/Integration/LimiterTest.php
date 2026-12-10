@@ -26,9 +26,13 @@ class LimiterTest extends AbstractTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_mutations 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_mutations 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_mutations 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_mutations 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testLockIsReleasedAfterAllowedAndDeniedRequests(): void
     {
@@ -45,9 +49,13 @@ class LimiterTest extends AbstractTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_mutations 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_mutations 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_mutations 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_mutations 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testCounterIsStoredInCache(): void
     {
@@ -60,9 +68,13 @@ class LimiterTest extends AbstractTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_mutations 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_mutations 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_mutations 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_mutations 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testDifferentRemoteAddressesAreCountedSeparately(): void
     {
@@ -74,9 +86,13 @@ class LimiterTest extends AbstractTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_mutations 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_mutations 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_mutations 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_mutations 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testIpv4MappedAddressSharesBucketWithIpv4Address(): void
     {
@@ -88,9 +104,13 @@ class LimiterTest extends AbstractTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_mutations 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_mutations 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_mutations 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_mutations 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testSameIpv6NetworkSharesBucket(): void
     {

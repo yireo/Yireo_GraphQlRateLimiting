@@ -29,9 +29,13 @@ class ErrorLoggingTest extends GraphQlTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testDeniedRequestIsNotLoggedInProductionMode(): void
     {
@@ -45,9 +49,13 @@ class ErrorLoggingTest extends GraphQlTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testUnresolvableDocumentIsNotLoggedAndIsNoServerError(): void
     {

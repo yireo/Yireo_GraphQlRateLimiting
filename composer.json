@@ -13,6 +13,7 @@
         "magento/framework": "^100.1|^101.0|^102.0|^103.0",
         "magento/module-backend": "^102.0",
         "magento/module-config": "^101.2",
+        "magento/module-store": "^101.0",
         "php": ">=8.2 <8.6",
         "webonyx/graphql-php": "^15.0"
     },

@@ -38,6 +38,7 @@ class IdentificationTest extends AbstractTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/identify_by_user_agent 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/identify_by_user_agent 1
      */
     public function testUserAgentIsAddedWhenConfigured(): void
     {

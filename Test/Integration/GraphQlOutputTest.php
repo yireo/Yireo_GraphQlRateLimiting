@@ -30,9 +30,13 @@ class GraphQlOutputTest extends GraphQlTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testIfQueryIsDeniedAfterMaxQueries(): void
     {
@@ -47,9 +51,13 @@ class GraphQlOutputTest extends GraphQlTestCase
     /**
      * @magentoCache graphql_rate_limiting disabled
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testIfQueryIsDeniedWhenCacheTypeIsDisabled(): void
     {
@@ -59,9 +67,13 @@ class GraphQlOutputTest extends GraphQlTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testIfAliasesAreCountedSeparately(): void
     {
@@ -71,9 +83,13 @@ class GraphQlOutputTest extends GraphQlTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 0
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_queries 0
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testIfQueriesAreNotLimitedWhenDisabled(): void
     {
@@ -83,9 +99,13 @@ class GraphQlOutputTest extends GraphQlTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 0
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 0
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testIfNothingIsLimitedWhenModuleIsDisabled(): void
     {
@@ -95,9 +115,13 @@ class GraphQlOutputTest extends GraphQlTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testIfRenamedFragmentsDoNotBypassLimit(): void
     {
@@ -112,9 +136,13 @@ class GraphQlOutputTest extends GraphQlTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testIfDifferentRootFieldsAreCountedSeparately(): void
     {
@@ -128,9 +156,13 @@ class GraphQlOutputTest extends GraphQlTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testIfStatusIsResetForNextRequest(): void
     {
@@ -144,9 +176,13 @@ class GraphQlOutputTest extends GraphQlTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testIfDeniedResponseIsNotCacheable(): void
     {
@@ -164,10 +200,15 @@ class GraphQlOutputTest extends GraphQlTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      * @magentoConfigFixture default/graphql_rate_limiting/settings/identify_by_user_agent 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/identify_by_user_agent 1
      */
     public function testIfUserAgentsAreCountedSeparatelyWhenConfigured(): void
     {
@@ -182,9 +223,13 @@ class GraphQlOutputTest extends GraphQlTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 60
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 60
      */
     public function testIfUserAgentsAreIgnoredByDefault(): void
     {

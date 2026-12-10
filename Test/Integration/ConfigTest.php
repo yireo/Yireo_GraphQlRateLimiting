@@ -22,12 +22,19 @@ class ConfigTest extends AbstractTestCase
 
     /**
      * @magentoConfigFixture default/graphql_rate_limiting/settings/enabled 0
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/enabled 0
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_mutations 0
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_mutations 0
      * @magentoConfigFixture default/graphql_rate_limiting/settings/limit_queries 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/limit_queries 1
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_mutations 3
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_mutations 3
      * @magentoConfigFixture default/graphql_rate_limiting/settings/max_queries 7
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/max_queries 7
      * @magentoConfigFixture default/graphql_rate_limiting/settings/timeframe 42
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/timeframe 42
      * @magentoConfigFixture default/graphql_rate_limiting/settings/identify_by_user_agent 1
+     * @magentoConfigFixture current_store graphql_rate_limiting/settings/identify_by_user_agent 1
      */
     public function testConfiguredValues(): void
     {

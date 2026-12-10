@@ -3,6 +3,7 @@
 namespace Yireo\GraphQlRateLimiting\Config;
 
 use Magento\Framework\App\Config\ScopeConfigInterface;
+use Magento\Store\Model\ScopeInterface;
 
 class Config
 {
@@ -26,7 +27,10 @@ class Config
      */
     public function enabled(): bool
     {
-        return (bool)$this->scopeConfig->getValue('graphql_rate_limiting/settings/enabled');
+        return (bool)$this->scopeConfig->getValue(
+            'graphql_rate_limiting/settings/enabled',
+            ScopeInterface::SCOPE_STORE
+        );
     }
 
     /**
@@ -34,7 +38,10 @@ class Config
      */
     public function limitMutations(): bool
     {
-        return (bool)$this->scopeConfig->getValue('graphql_rate_limiting/settings/limit_mutations');
+        return (bool)$this->scopeConfig->getValue(
+            'graphql_rate_limiting/settings/limit_mutations',
+            ScopeInterface::SCOPE_STORE
+        );
     }
 
     /**
@@ -42,7 +49,10 @@ class Config
      */
     public function limitQueries(): bool
     {
-        return (bool)$this->scopeConfig->getValue('graphql_rate_limiting/settings/limit_queries');
+        return (bool)$this->scopeConfig->getValue(
+            'graphql_rate_limiting/settings/limit_queries',
+            ScopeInterface::SCOPE_STORE
+        );
     }
 
     /**
@@ -50,7 +60,10 @@ class Config
      */
     public function getMaxMutations(): int
     {
-        return (int)$this->scopeConfig->getValue('graphql_rate_limiting/settings/max_mutations');
+        return (int)$this->scopeConfig->getValue(
+            'graphql_rate_limiting/settings/max_mutations',
+            ScopeInterface::SCOPE_STORE
+        );
     }
 
     /**
@@ -58,7 +71,10 @@ class Config
      */
     public function getMaxQueries(): int
     {
-        return (int)$this->scopeConfig->getValue('graphql_rate_limiting/settings/max_queries');
+        return (int)$this->scopeConfig->getValue(
+            'graphql_rate_limiting/settings/max_queries',
+            ScopeInterface::SCOPE_STORE
+        );
     }
 
     /**
@@ -66,7 +82,10 @@ class Config
      */
     public function getTimeFrameInSeconds(): int
     {
-        return (int)$this->scopeConfig->getValue('graphql_rate_limiting/settings/timeframe');
+        return (int)$this->scopeConfig->getValue(
+            'graphql_rate_limiting/settings/timeframe',
+            ScopeInterface::SCOPE_STORE
+        );
     }
 
     /**
@@ -74,6 +93,9 @@ class Config
      */
     public function identifyByUserAgent(): bool
     {
-        return (bool)$this->scopeConfig->getValue('graphql_rate_limiting/settings/identify_by_user_agent');
+        return (bool)$this->scopeConfig->getValue(
+            'graphql_rate_limiting/settings/identify_by_user_agent',
+            ScopeInterface::SCOPE_STORE
+        );
     }
 }
